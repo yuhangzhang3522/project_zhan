@@ -1,0 +1,96 @@
+﻿task,check_item,group,expected,actual,delta,pass,note
+T1,频谱表行数,全表,96,96,,True,32点×3时段
+T1,分时段点数,morning,32,32,,True,
+T1,分时段点数,noon,32,32,,True,
+T1,分时段点数,night,32,32,,True,
+T1,午间功能区点数合计,午间,32,32,,True,四类功能区全覆盖
+T1,平均谱不越界（时段）,早/中/晚,全部频段落在组内极值区间,通过,,True,能量平均的数学性质
+T1,平均谱不越界（功能区）,午间四类,全部频段落在组内极值区间,通过,,True,
+T1,与表02频带字段一致,morning/low,68.6553,68.6538,-0.0015,True,无计权能量合成，容差0.01 dB
+T1,与表02频带字段一致,morning/mid,55.366,55.3652,-0.0008,True,无计权能量合成，容差0.01 dB
+T1,与表02频带字段一致,morning/high,55.6872,55.688,0.0009,True,无计权能量合成，容差0.01 dB
+T1,与表02频带字段一致,noon/low,72.3675,72.3689,0.0014,True,无计权能量合成，容差0.01 dB
+T1,与表02频带字段一致,noon/mid,61.7584,61.7592,0.0008,True,无计权能量合成，容差0.01 dB
+T1,与表02频带字段一致,noon/high,59.9014,59.9015,0.0,True,无计权能量合成，容差0.01 dB
+T1,与表02频带字段一致,night/low,63.9107,63.9107,0.0,True,无计权能量合成，容差0.01 dB
+T1,与表02频带字段一致,night/mid,52.9475,52.9456,-0.0019,True,无计权能量合成，容差0.01 dB
+T1,与表02频带字段一致,night/high,55.8823,55.8819,-0.0004,True,无计权能量合成，容差0.01 dB
+T1,功能区×时段点数,morning/教学科研区,8,8,,True,各时段功能区分组应一致
+T1,功能区×时段点数,morning/宿舍生活区,8,8,,True,各时段功能区分组应一致
+T1,功能区×时段点数,morning/食堂与校门,7,7,,True,各时段功能区分组应一致
+T1,功能区×时段点数,morning/运动与东侧绿地,9,9,,True,各时段功能区分组应一致
+T1,功能区×时段点数,noon/教学科研区,8,8,,True,各时段功能区分组应一致
+T1,功能区×时段点数,noon/宿舍生活区,8,8,,True,各时段功能区分组应一致
+T1,功能区×时段点数,noon/食堂与校门,7,7,,True,各时段功能区分组应一致
+T1,功能区×时段点数,noon/运动与东侧绿地,9,9,,True,各时段功能区分组应一致
+T1,功能区×时段点数,night/教学科研区,8,8,,True,各时段功能区分组应一致
+T1,功能区×时段点数,night/宿舍生活区,8,8,,True,各时段功能区分组应一致
+T1,功能区×时段点数,night/食堂与校门,7,7,,True,各时段功能区分组应一致
+T1,功能区×时段点数,night/运动与东侧绿地,9,9,,True,各时段功能区分组应一致
+T1,图件输出,spectrum_avg_by_period.png,存在且300 DPI,通过,,True,"尺寸2100×1260px，DPI=(299.9994, 299.9994)"
+T1,图件输出,spectrum_avg_by_period.pdf,存在,通过,,True,44 KB
+T1,图件输出,spectrum_by_zone_morning.png,存在且300 DPI,通过,,True,"尺寸2100×1260px，DPI=(299.9994, 299.9994)"
+T1,图件输出,spectrum_by_zone_morning.pdf,存在,通过,,True,53 KB
+T1,图件输出,spectrum_by_zone_noon.png,存在且300 DPI,通过,,True,"尺寸2100×1260px，DPI=(299.9994, 299.9994)"
+T1,图件输出,spectrum_by_zone_noon.pdf,存在,通过,,True,52 KB
+T1,图件输出,spectrum_by_zone_night.png,存在且300 DPI,通过,,True,"尺寸2100×1260px，DPI=(299.9994, 299.9994)"
+T1,图件输出,spectrum_by_zone_night.pdf,存在,通过,,True,53 KB
+T1,图件输出,spectrum_by_zone_period.png,存在且300 DPI,通过,,True,"尺寸2100×2520px，DPI=(299.9994, 299.9994)"
+T1,图件输出,spectrum_by_zone_period.pdf,存在,通过,,True,57 KB
+T2,T2记录数,全表,96,96,,True,
+T2,A计权占比合计100%,逐条,100±0.01,100.0000–100.0000,0.0,True,能量占比
+T2,无计权占比合计100%,逐条,100±0.01,100.0000–100.0000,0.0,True,能量占比
+T2,无计权频带与表02一致,low,≤0.01 dB,0.005,0.005,True,逐条最大偏差
+T2,无计权频带与表02一致,mid,≤0.01 dB,0.005,0.005,True,逐条最大偏差
+T2,无计权频带与表02一致,high,≤0.01 dB,0.005,0.005,True,逐条最大偏差
+T2,无计权主导频段与表02一致,逐条,0,0,,True,口径均为无计权
+T2,交叉表条数合计,A计权,96,96,,True,12组之和
+T2,交叉表分组样本量,各时段,各32,通过,,True,
+T2,图件输出,band_energy_stack.png,存在且300 DPI,通过,,True,"尺寸2400×1560px，DPI=(299.9994, 299.9994)"
+T2,图件输出,band_energy_stack.pdf,存在,通过,,True,34 KB
+T2,图件输出,dominant_caliber_compare.png,存在且300 DPI,通过,,True,"尺寸2102×1111px，DPI=(299.9994, 299.9994)"
+T2,图件输出,dominant_caliber_compare.pdf,存在,通过,,True,27 KB
+T3,总声级拟合曲线数,3组×3时段,9,9,,True,全量版
+T3,分频拟合行数,9条曲线×23频段,207,207,,True,
+T3,分时段梯度记录数,morning,9,9,,True,3组×3距离
+T3,分时段梯度记录数,noon,9,9,,True,3组×3距离
+T3,分时段梯度记录数,night,9,9,,True,3组×3距离
+T3,梯度距离为10/30/60 m,全部曲线,通过,通过,,True,
+T3,最小二乘残差和≈0,9条总声级曲线,≤1e-6,8.53e-14,0.0,True,截距与斜率的最优性
+T3,拟合线过质心,9条总声级曲线,≤1e-6 dB,3.55e-14,0.0,True,几何平均距离处的预测等于声级均值
+T3,R²范围,全部拟合,0–1,0.0003–1.0000,,True,3点2参数，自由度1
+T3,手算端点斜率核对,早间/篮球场,与拟合n相差≤0.5,端点n=-1.533，拟合n=-1.670,0.137,True,差异来自中间30 m点，端点法不作结论
+T3,理论虚线端点衰减,10→60 m,15.563,15.563,0.0,True,n=2自由场，20·lg(60/10)
+T3,60 m较30 m回升曲线数,9条总声级曲线,记录实际情况,3/9,,True,仅记录现象，不作贡献比例归因
+T3,总声级n≤0曲线（记录）,全部曲线,记录实际情况,"2条：['morning/篮球场', 'noon/篮球场']",,True,不符合常规衰减形态，需在结论中单独说明
+T3,全部由插补点支撑的曲线,9条总声级曲线,记录实际情况,"4条：['morning/二号门', 'night/篮球场', 'night/二号门', 'night/三食堂']",,True,其衰减趋势只能作为插补支撑的参考
+T3,图件输出,attenuation_total.png,存在且300 DPI,通过,,True,"尺寸2580×2460px，DPI=(299.9994, 299.9994)"
+T3,图件输出,attenuation_total.pdf,存在,通过,,True,74 KB
+T3,图件输出,attenuation_by_band.png,存在且300 DPI,通过,,True,"尺寸2580×1200px，DPI=(299.9994, 299.9994)"
+T3,图件输出,attenuation_by_band.pdf,存在,通过,,True,45 KB
+T3,图件输出,attenuation_total_basketball.png,存在且300 DPI,通过,,True,"尺寸2580×1140px，DPI=(299.9994, 299.9994)"
+T3,图件输出,attenuation_total_basketball.pdf,存在,通过,,True,61 KB
+T3,图件输出,attenuation_total_gate2.png,存在且300 DPI,通过,,True,"尺寸2580×1140px，DPI=(299.9994, 299.9994)"
+T3,图件输出,attenuation_total_gate2.pdf,存在,通过,,True,61 KB
+T3,图件输出,attenuation_total_canteen3.png,存在且300 DPI,通过,,True,"尺寸2580×1140px，DPI=(299.9994, 299.9994)"
+T3,图件输出,attenuation_total_canteen3.pdf,存在,通过,,True,61 KB
+T3,图件输出,attenuation_by_band_morning.png,存在且300 DPI,通过,,True,"尺寸1860×1170px，DPI=(299.9994, 299.9994)"
+T3,图件输出,attenuation_by_band_morning.pdf,存在,通过,,True,40 KB
+T3,图件输出,attenuation_by_band_noon.png,存在且300 DPI,通过,,True,"尺寸1860×1170px，DPI=(299.9994, 299.9994)"
+T3,图件输出,attenuation_by_band_noon.pdf,存在,通过,,True,40 KB
+T3,图件输出,attenuation_by_band_night.png,存在且300 DPI,通过,,True,"尺寸1860×1170px，DPI=(299.9994, 299.9994)"
+T3,图件输出,attenuation_by_band_night.pdf,存在,通过,,True,40 KB
+T4,点位数,全表,32,32,,True,
+T4,每点三时段齐全,32点,无缺失,通过,,True,
+T4,昼夜判定数,昼夜各一组,32,64,,True,32点×昼夜
+T4,昼间能量平均手算,point_id=1,59.7029,59.7029,0.0,True,早+中能量平均
+T4,昼间水平落在早晚极值之间,32点,通过,通过,,True,能量平均的数学性质
+T4,功能区点数合计,昼/夜各一遍,各32,昼32、夜32,,True,
+T4,超标率逐组复核,8组,均等于超标数/点位数,通过,,True,
+T4,4a类超标数不超过1类区,8组,通过,通过,,True,限值更宽松
+T4,限值取值,1类区,昼55/夜45,通过,,True,GB 3096-2008表1
+T4,插补点参与判定（记录）,昼夜,记录实际情况,昼间4点、夜间10点,,True,插补点会带动对应功能区的超标计数
+T4,图件输出,exceedance_rate.png,存在且300 DPI,通过,,True,"尺寸2160×1200px，DPI=(299.9994, 299.9994)"
+T4,图件输出,exceedance_rate.pdf,存在,通过,,True,52 KB
+T4,图件输出,exceedance_magnitude.png,存在且300 DPI,通过,,True,"尺寸2160×1200px，DPI=(299.9994, 299.9994)"
+T4,图件输出,exceedance_magnitude.pdf,存在,通过,,True,40 KB

@@ -83,7 +83,7 @@
     - 300 DPI 专题图（`outputs/figures/`）：`fig1_noise_maps_3periods.png`、`fig2_spatiotemporal_diff.png`、`fig3_variogram_diagnostics.png`、`fig4_loocv_comparison.png`
     - 精度与统计表（`outputs/tables/`）：`idw_loocv_metrics.csv`、`idw_loocv_residuals.csv`、`ok_variogram_empirical.csv`、`ok_variogram_params.csv`、`ok_loocv_metrics.csv`、`ok_loocv_residuals.csv`、`gb3096_compliance_stats.csv`
     - 栅格产物（`outputs/rasters/`，均配 EPSG:32651 `.prj`）：`idw_{morning_best_p1_k0,noon_best_p1_5_k0,night_best_p1_k8}.asc`、`ok_{morning,noon,night}.asc`、`ok_var_{morning,noon,night}.asc`
-  - **空间自相关与多源频谱（模块 2 & 3 待队友深化）**：晚间 Global Moran's I `I = +0.2189`（$Z = +2.11, p = 0.081$），午间三组梯度 10→30 m 衰减明显，60 m 处受邻近校道交通叠加回升。
+  - **空间自相关与多源频谱（模块 2 & 3）**：晚间 Global Moran's I `I = +0.2189`（$Z = +2.11, p = 0.081$），呈正空间自相关。模块3（2026-11-29）已完成：夜间高频能量占比55.9%–64.0%，8 kHz窄峰判为疑似设备频响、待核实；总声级衰减指数普遍低于自由场n=2（二号门0.33–0.40、三食堂午间0.81），60 m较30 m回升仅3/9条，其中仅早晨三食堂与午间篮球场可由原始帧复算，晚间为插补值；按1类区统计昼间30/32、夜间32/32超标，4a类敏感性昼0/32、夜19/32，晚时段19:00–20:00为近似夜间。产出位于`02_work/03_algorithms/03_spectrum/`，95项自检全部通过。
 - [ ] **阶段四：期末实验报告撰写（12 月 9 日前）**
 - [ ] **阶段五：期末汇报 PPT（≤ 10 页）与 8 分钟讲稿（12 月 10 日前）**
 

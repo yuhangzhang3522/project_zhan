@@ -1,0 +1,9 @@
+﻿functional_zone,period_type,n_points,threshold,exceed_count,exceed_rate,mean_exceedance,max_exceedance,max_point_id
+教学科研区,day,8,70.0,0,0.0,0.0,0.0,-
+教学科研区,night,8,55.0,4,50.0,4.34,10.92,15
+宿舍生活区,day,8,70.0,0,0.0,0.0,0.0,-
+宿舍生活区,night,8,55.0,6,75.0,2.31,5.79,1
+食堂与校门,day,7,70.0,0,0.0,0.0,0.0,-
+食堂与校门,night,7,55.0,4,57.1,0.91,1.47,30
+运动与东侧绿地,day,9,70.0,0,0.0,0.0,0.0,-
+运动与东侧绿地,night,9,55.0,5,55.6,1.69,5.28,21
