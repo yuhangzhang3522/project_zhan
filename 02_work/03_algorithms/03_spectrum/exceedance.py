@@ -69,7 +69,7 @@ def summarise(records, limits):
                 "mean_exceedance": round(float(exceeded.mean()), 2) if count else 0.0,
                 "max_exceedance": round(float(exceeded.max()), 2) if count else 0.0,
                 "max_point_id": int(sub.loc[exceeded.idxmax(), "point_id"])
-                if count else "",
+                if count else "-",
             }
             rows.append(row)
     return pd.DataFrame(rows)
