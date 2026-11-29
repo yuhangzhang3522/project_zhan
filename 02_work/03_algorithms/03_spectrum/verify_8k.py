@@ -19,7 +19,7 @@ import pandas as pd
 import config
 import plotting
 
-RAW_DIR = (config.PROJECT_ROOT / "02_work" / "data preprocessing"
+RAW_DIR = (config.PROJECT_ROOT / "02_work" / "01_data preprocessing"
            / "02_data_collection")
 PERIOD_DIRS = {"morning": "morning", "noon": "noon", "night": "night"}
 FREQ_COLUMNS = [f"leq_{f}" for f in config.FREQUENCIES]

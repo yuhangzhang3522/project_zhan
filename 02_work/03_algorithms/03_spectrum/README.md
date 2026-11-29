@@ -11,9 +11,9 @@
 
 | 代号 | 文件 | 用途 |
 | :--- | :--- | :--- |
-| 01 | `02_work/Input data/01_spatial_base_points.csv` | 点位属性、功能区、梯度距离、UTM坐标 |
-| 02 | `02_work/Input data/02_spatiotemporal_interp.csv` | 96条观测的A计权总声级、三频带、主导频段 |
-| 03 | `02_work/Input data/03_multisource_spectrum.csv` | 96条观测的23个1/3倍频程频段值（未计权） |
+| 01 | `02_work/02_Input data/01_spatial_base_points.csv` | 点位属性、功能区、梯度距离、UTM坐标 |
+| 02 | `02_work/02_Input data/02_spatiotemporal_interp.csv` | 96条观测的A计权总声级、三频带、主导频段 |
+| 03 | `02_work/02_Input data/03_multisource_spectrum.csv` | 96条观测的23个1/3倍频程频段值（未计权） |
 
 ---
 
@@ -34,10 +34,10 @@
 
 ```bash
 # 一键运行T1至T4，并生成统一的 qc_summary.csv
-python "02_work/algorithms/03_spectrum/run_all.py"
+python "02_work/03_algorithms/03_spectrum/run_all.py"
 
 # 8 kHz诊断需单独运行
-python "02_work/algorithms/03_spectrum/verify_8k.py"
+python "02_work/03_algorithms/03_spectrum/verify_8k.py"
 ```
 
 ---

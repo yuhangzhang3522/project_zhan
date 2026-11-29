@@ -1,7 +1,7 @@
 """模块3统一入口：按T1→T2→T3→T4顺序执行，并汇总自检记录。
 
 用法（在仓库根目录或本目录均可）：
-    python "02_work/algorithms/03_spectrum/run_all.py"
+    python "02_work/03_algorithms/03_spectrum/run_all.py"
 
 单个任务失败不会中断后续任务，但最终退出码为非零，便于发现异常。
 """

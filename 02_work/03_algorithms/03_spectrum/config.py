@@ -5,10 +5,10 @@
 
 from pathlib import Path
 
-# 仓库根目录：本文件位于 02_work/algorithms/03_spectrum/ 下
+# 仓库根目录：本文件位于 02_work/03_algorithms/03_spectrum/ 下
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
-INPUT_DIR = PROJECT_ROOT / "02_work" / "Input data"
+INPUT_DIR = PROJECT_ROOT / "02_work" / "02_Input data"
 FIGURES_DIR = PROJECT_ROOT / "outputs" / "figures"
 TABLES_DIR = PROJECT_ROOT / "outputs" / "tables"
 
