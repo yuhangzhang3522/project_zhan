@@ -1,0 +1,14 @@
+﻿check_item,group,expected,actual,delta,pass,note
+T2记录数,全表,96,96,,True,
+A计权占比合计100%,逐条,100±0.01,100.0000–100.0000,0.0,True,能量占比
+无计权占比合计100%,逐条,100±0.01,100.0000–100.0000,0.0,True,能量占比
+无计权频带与表02一致,low,≤0.01 dB,0.005,0.005,True,逐条最大偏差
+无计权频带与表02一致,mid,≤0.01 dB,0.005,0.005,True,逐条最大偏差
+无计权频带与表02一致,high,≤0.01 dB,0.005,0.005,True,逐条最大偏差
+无计权主导频段与表02一致,逐条,0,0,,True,口径均为无计权
+交叉表条数合计,A计权,96,96,,True,12组之和
+交叉表分组样本量,各时段,各32,通过,,True,
+图件输出,band_energy_stack.png,存在且300 DPI,通过,,True,"尺寸2400×1560px，DPI=(299.9994, 299.9994)"
+图件输出,band_energy_stack.pdf,存在,通过,,True,34 KB
+图件输出,dominant_caliber_compare.png,存在且300 DPI,通过,,True,"尺寸2102×1111px，DPI=(299.9994, 299.9994)"
+图件输出,dominant_caliber_compare.pdf,存在,通过,,True,27 KB

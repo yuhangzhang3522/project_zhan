@@ -1,0 +1,31 @@
+﻿check_item,group,expected,actual,delta,pass,note
+总声级拟合曲线数,3组×3时段,9,9,,True,全量版
+分频拟合行数,9条曲线×23频段,207,207,,True,
+分时段梯度记录数,morning,9,9,,True,3组×3距离
+分时段梯度记录数,noon,9,9,,True,3组×3距离
+分时段梯度记录数,night,9,9,,True,3组×3距离
+梯度距离为10/30/60 m,全部曲线,通过,通过,,True,
+最小二乘残差和≈0,9条总声级曲线,≤1e-6,8.53e-14,0.0,True,截距与斜率的最优性
+拟合线过质心,9条总声级曲线,≤1e-6 dB,3.55e-14,0.0,True,几何平均距离处的预测等于声级均值
+R²范围,全部拟合,0–1,0.0003–1.0000,,True,3点2参数，自由度1
+手算端点斜率核对,早间/篮球场,与拟合n相差≤0.5,端点n=-1.533，拟合n=-1.670,0.137,True,差异来自中间30 m点，端点法不作结论
+理论虚线端点衰减,10→60 m,15.563,15.563,0.0,True,n=2自由场，20·lg(60/10)
+60 m较30 m回升曲线数,9条总声级曲线,记录实际情况,3/9,,True,仅记录现象，不作贡献比例归因
+总声级n≤0曲线（记录）,全部曲线,记录实际情况,"2条：['morning/篮球场', 'noon/篮球场']",,True,不符合常规衰减形态，需在结论中单独说明
+全部由插补点支撑的曲线,9条总声级曲线,记录实际情况,"4条：['morning/二号门', 'night/篮球场', 'night/二号门', 'night/三食堂']",,True,其衰减趋势只能作为插补支撑的参考
+图件输出,attenuation_total.png,存在且300 DPI,通过,,True,"尺寸2580×2460px，DPI=(299.9994, 299.9994)"
+图件输出,attenuation_total.pdf,存在,通过,,True,74 KB
+图件输出,attenuation_by_band.png,存在且300 DPI,通过,,True,"尺寸2580×1200px，DPI=(299.9994, 299.9994)"
+图件输出,attenuation_by_band.pdf,存在,通过,,True,45 KB
+图件输出,attenuation_total_basketball.png,存在且300 DPI,通过,,True,"尺寸2580×1140px，DPI=(299.9994, 299.9994)"
+图件输出,attenuation_total_basketball.pdf,存在,通过,,True,61 KB
+图件输出,attenuation_total_gate2.png,存在且300 DPI,通过,,True,"尺寸2580×1140px，DPI=(299.9994, 299.9994)"
+图件输出,attenuation_total_gate2.pdf,存在,通过,,True,61 KB
+图件输出,attenuation_total_canteen3.png,存在且300 DPI,通过,,True,"尺寸2580×1140px，DPI=(299.9994, 299.9994)"
+图件输出,attenuation_total_canteen3.pdf,存在,通过,,True,61 KB
+图件输出,attenuation_by_band_morning.png,存在且300 DPI,通过,,True,"尺寸1860×1170px，DPI=(299.9994, 299.9994)"
+图件输出,attenuation_by_band_morning.pdf,存在,通过,,True,40 KB
+图件输出,attenuation_by_band_noon.png,存在且300 DPI,通过,,True,"尺寸1860×1170px，DPI=(299.9994, 299.9994)"
+图件输出,attenuation_by_band_noon.pdf,存在,通过,,True,40 KB
+图件输出,attenuation_by_band_night.png,存在且300 DPI,通过,,True,"尺寸1860×1170px，DPI=(299.9994, 299.9994)"
+图件输出,attenuation_by_band_night.pdf,存在,通过,,True,40 KB

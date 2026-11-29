@@ -1,0 +1,39 @@
+﻿check_item,group,expected,actual,delta,pass,note
+频谱表行数,全表,96,96,,True,32点×3时段
+分时段点数,morning,32,32,,True,
+分时段点数,noon,32,32,,True,
+分时段点数,night,32,32,,True,
+午间功能区点数合计,午间,32,32,,True,四类功能区全覆盖
+平均谱不越界（时段）,早/中/晚,全部频段落在组内极值区间,通过,,True,能量平均的数学性质
+平均谱不越界（功能区）,午间四类,全部频段落在组内极值区间,通过,,True,
+与表02频带字段一致,morning/low,68.6553,68.6538,-0.0015,True,无计权能量合成，容差0.01 dB
+与表02频带字段一致,morning/mid,55.366,55.3652,-0.0008,True,无计权能量合成，容差0.01 dB
+与表02频带字段一致,morning/high,55.6872,55.688,0.0009,True,无计权能量合成，容差0.01 dB
+与表02频带字段一致,noon/low,72.3675,72.3689,0.0014,True,无计权能量合成，容差0.01 dB
+与表02频带字段一致,noon/mid,61.7584,61.7592,0.0008,True,无计权能量合成，容差0.01 dB
+与表02频带字段一致,noon/high,59.9014,59.9015,0.0,True,无计权能量合成，容差0.01 dB
+与表02频带字段一致,night/low,63.9107,63.9107,0.0,True,无计权能量合成，容差0.01 dB
+与表02频带字段一致,night/mid,52.9475,52.9456,-0.0019,True,无计权能量合成，容差0.01 dB
+与表02频带字段一致,night/high,55.8823,55.8819,-0.0004,True,无计权能量合成，容差0.01 dB
+功能区×时段点数,morning/教学科研区,8,8,,True,各时段功能区分组应一致
+功能区×时段点数,morning/宿舍生活区,8,8,,True,各时段功能区分组应一致
+功能区×时段点数,morning/食堂与校门,7,7,,True,各时段功能区分组应一致
+功能区×时段点数,morning/运动与东侧绿地,9,9,,True,各时段功能区分组应一致
+功能区×时段点数,noon/教学科研区,8,8,,True,各时段功能区分组应一致
+功能区×时段点数,noon/宿舍生活区,8,8,,True,各时段功能区分组应一致
+功能区×时段点数,noon/食堂与校门,7,7,,True,各时段功能区分组应一致
+功能区×时段点数,noon/运动与东侧绿地,9,9,,True,各时段功能区分组应一致
+功能区×时段点数,night/教学科研区,8,8,,True,各时段功能区分组应一致
+功能区×时段点数,night/宿舍生活区,8,8,,True,各时段功能区分组应一致
+功能区×时段点数,night/食堂与校门,7,7,,True,各时段功能区分组应一致
+功能区×时段点数,night/运动与东侧绿地,9,9,,True,各时段功能区分组应一致
+图件输出,spectrum_avg_by_period.png,存在且300 DPI,通过,,True,"尺寸2100×1260px，DPI=(299.9994, 299.9994)"
+图件输出,spectrum_avg_by_period.pdf,存在,通过,,True,44 KB
+图件输出,spectrum_by_zone_morning.png,存在且300 DPI,通过,,True,"尺寸2100×1260px，DPI=(299.9994, 299.9994)"
+图件输出,spectrum_by_zone_morning.pdf,存在,通过,,True,53 KB
+图件输出,spectrum_by_zone_noon.png,存在且300 DPI,通过,,True,"尺寸2100×1260px，DPI=(299.9994, 299.9994)"
+图件输出,spectrum_by_zone_noon.pdf,存在,通过,,True,52 KB
+图件输出,spectrum_by_zone_night.png,存在且300 DPI,通过,,True,"尺寸2100×1260px，DPI=(299.9994, 299.9994)"
+图件输出,spectrum_by_zone_night.pdf,存在,通过,,True,53 KB
+图件输出,spectrum_by_zone_period.png,存在且300 DPI,通过,,True,"尺寸2100×2520px，DPI=(299.9994, 299.9994)"
+图件输出,spectrum_by_zone_period.pdf,存在,通过,,True,57 KB
