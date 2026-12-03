@@ -1,0 +1,27 @@
+可视化结果统计摘要
+====================
+
+[全局 Moran's I] d=250 m, 999 次置换
+  morning  all_points  n=32  I=-0.0966  Z=-0.539  p=0.5840
+  morning  grid_only   n=23  I=-0.1139  Z=-0.448  p=0.6750
+  noon     all_points  n=32  I=0.0468  Z=0.750  p=0.4430
+  noon     grid_only   n=23  I=-0.0393  Z=0.081  p=0.9410
+  night    all_points  n=32  I=0.2459  Z=2.435  p=0.0240
+  night    grid_only   n=23  I=0.2322  Z=1.770  p=0.0780
+
+[Gi* 分级计数]
+  morning  热点 99%=0  热点 95%=0  热点 90%=0  不显著=31  冷点 90%=1  冷点 95%=0  冷点 99%=0
+  noon     热点 99%=0  热点 95%=0  热点 90%=1  不显著=28  冷点 90%=0  冷点 95%=0  冷点 99%=3
+  night    热点 99%=0  热点 95%=2  热点 90%=2  不显著=21  冷点 90%=0  冷点 95%=3  冷点 99%=4
+
+[Pearson 相关]
+  morning  dist_road_m        r=0.146  p=0.425
+  morning  bldg_density_50m   r=0.003  p=0.988
+  noon     dist_road_m        r=0.316  p=0.078
+  noon     bldg_density_50m   r=0.088  p=0.631
+  night    dist_road_m        r=-0.110  p=0.549
+  night    bldg_density_50m   r=-0.201  p=0.269
+
+[环境协变量范围]
+  dist_road_m: 0.0–73.7 m（均值 11.4）
+  bldg_density_50m: 0.000–0.484（均值 0.152）
