@@ -1,0 +1,7 @@
+﻿period,subset,n,band_m,moran_i,expected_i,z_score,p_value,permutations
+morning,all_points,32,250,-0.0966,-0.0323,-0.539,0.5840,999
+morning,grid_only,23,250,-0.1139,-0.0455,-0.448,0.6750,999
+noon,all_points,32,250,0.0468,-0.0323,0.750,0.4430,999
+noon,grid_only,23,250,-0.0393,-0.0455,0.081,0.9410,999
+night,all_points,32,250,0.2459,-0.0323,2.435,0.0240,999
+night,grid_only,23,250,0.2322,-0.0455,1.770,0.0780,999
