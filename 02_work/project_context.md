@@ -1,7 +1,7 @@
 # GIS 算法基础期末大作业 — 项目共享上下文（PROJECT_CONTEXT）
 
 > **用途**：本文件用于保持云端 Gemini（项目总领/方案把关）、本地 Antigravity（本地代码执行/影像处理/出图排版）以及小组成员之间的进度同步。每次完成一个阶段后，请更新「三、当前进度」与「六、下一步待办」。
-> **最后更新**：2026-11-26
+> **最后更新**：2026-12-05
 
 ---
 
@@ -65,25 +65,33 @@
     - 早（08:00–09:00）：均值 `57.16 dB(A)`（实测 28 点均值 `57.31`）
     - 中（11:30–12:30）：均值 `62.22 dB(A)`（实测 32 点全覆盖）
     - 晚（19:00–20:00）：均值 `55.34 dB(A)`（实测 22 点均值 `55.67`）
-- [x] **阶段二 & 三（模块 1 — 张宇航）：时空插值（IDW / OK / RK 预留）、LOOCV 精度评价与 300 DPI 合规专题制图**（已收官）
-  - **纯标准 C++17 模块化工程**（位于 `02_work/03_algorithms/01_interpolation/`，零第三方库依赖，含 VS 2019 `.sln`/`.vcxproj` 与 `CMakeLists.txt`，均已 `Release | x64` 零报错编译通过）：
+- [x] **阶段二 & 三（模块 1 — 张宇航）：时空插值（IDW / OK / RK）、LOOCV 精度评价与 300 DPI 合规专题制图**（已全面闭环）
+  - **纯标准 C++17 模块化工程**（位于 `02_work/03_algorithms/01_interpolation/`，零第三方库依赖，含 VS 2019 `.sln`/`.vcxproj` 与 `CMakeLists.txt`，均已 `Release | x64` 零报错编译运行）：
     - `idw_cpp/`（`IDWInterpolation`）：支持多幂指数（`1.0/1.5/2.0/2.5/3.0`）× 多邻域数（`0/8/12`）与 `160 m` 栅格外推截断半径。
     - `kriging_cpp/`（`KrigingInterpolation`）：手写实验半变异函数、WLS 球状/指数理论拟合、列主元高斯消元求解器与零拷贝 LOOCV，同步输出估值与克里金方差栅格。
-    - `rk_cpp/`（`RegressionKriging`）：已完成 OLS（距道路距离/建筑密度/绿地率）+ 残差球状克里金 + LOOCV 完整工程编译，待任务卡 #2 提交 `02_work/02_Input data/04_env_covariates.csv` 后可一键运行。
+    - `rk_cpp/`（`RegressionKriging`）：已接入 `02_work/02_Input data/04_env_covariates.csv`（含距最近道路距离、50 m 建筑密度及正射影像归一化 ExG 50 m 绿地率），完成 OLS + 残差球状克里金 + LOOCV 实测对比并导出 `rk_loocv_metrics.csv` 与 `rk_loocv_residuals.csv`。
   - **LOOCV 精度对比（全集 $n=32$，RMSE / MAE，单位 `dB(A)`）**：
-    - **早间（08:00–09:00）**：**OK 球状 `4.445 / 3.399`** ≈ OK 指数 `4.449 / 3.402` < IDW($p=1.0, k=0$) `4.713 / 3.621` < IDW($p=1.5, k=0$) `4.966 / 3.785` < IDW($p=2.0, k=0$) `5.232 / 3.924`（因早间存在风噪 `tags=wind`，块基比偏高，克里金平滑效果最优）
-    - **午间（11:30–12:30）**：**IDW($p=1.5, k=0$) `4.168 / 3.410` ($R^2=+0.005$)** < IDW($p=2.0, k=0$) `4.198 / 3.441` < OK 球状 `4.233 / 3.453` < OK 指数 `4.292 / 3.490`（午间受局部强点/线声源控制，全局邻域 $p=1.5$ IDW 最优）
-    - **晚间（19:00–20:00）**：**OK 球状 `3.105 / 2.546` ($R^2=+0.045$, 变程 $a=451\text{ m}$)** < OK 指数 `3.192 / 2.585` < IDW($p=1.0, k=8$) `3.219 / 2.508` < IDW($p=1.5, k=0$) `3.224 / 2.456`（晚间正空间自相关显著，OK 球状模型最优）
+    - **早间（08:00–09:00）**：**OK 球状 `4.445 / 3.399`** ≈ OK 指数 `4.449 / 3.402` < IDW($p=1.0, k=0$) `4.713 / 3.621` < IDW($p=1.5, k=0$) `4.966 / 3.785` < IDW($p=2.0, k=0$) `5.232 / 3.924` < RK `5.749 / 4.272`（OLS $R^2=0.024$）
+    - **午间（11:30–12:30）**：**IDW($p=1.5, k=0$) `4.168 / 3.410` ($R^2=+0.005$)** < IDW($p=2.0, k=0$) `4.198 / 3.441` < OK 球状 `4.233 / 3.453` < OK 指数 `4.292 / 3.490` < RK `4.650 / 3.652`（OLS $R^2=0.141$）
+    - **晚间（19:00–20:00）**：**OK 球状 `3.105 / 2.546` ($R^2=+0.045$, 变程 $a=451\text{ m}$)** < OK 指数 `3.192 / 2.585` < IDW($p=1.0, k=8$) `3.219 / 2.508` < IDW($p=1.5, k=0$) `3.224 / 2.456` < RK `3.435 / 2.672`（OLS $R^2=0.100$，建筑密度与绿地率呈负系数但小样本下引入估计方差）
+    - **跨模块印证结论**：结合模块 2 静态环境相关性检验（$|r| \le 0.316, p > 0.05$），回归克里金在 $n=32$ 小样本下因道路/建筑/绿地静态因子解释力有限（OLS $R^2=0.024–0.141$），留一法误差略高于纯空间模型，表明校园噪声主要受局部动态人流与点/面声源控制，因此仍选 **OK 球状（早/晚）+ IDW $p=1.5$（午）** 为最优制图模型。
   - **GB 3096-2008 声环境达标与超标面积统计**（有效插值域 `103.50 ha`，外推截断半径 `160 m`，详见 `outputs/tables/gb3096_compliance_stats.csv`）：
     - 早间（OK 球状）：区域能量等效声级 `57.15 dB(A)`，>55 dB 占 `100.00%`（`103.50 ha`），>60 dB 占 `0.00%`（`0.00 ha`）；实测超 55 / 60 dB 点位数 `23 / 8`
     - 午间（IDW $p=1.5$）：区域能量等效声级 `62.47 dB(A)`，>55 dB 占 `99.21%`（`102.67 ha`），>60 dB 占 `90.40%`（`93.56 ha`）；实测超 55 / 60 dB 点位数 `31 / 23`
     - 晚间（OK 球状）：区域能量等效声级 `56.23 dB(A)`，>55 dB 占 `69.60%`（`72.03 ha`），>60 dB 占 `1.77%`（`1.83 ha`）；实测超 55 / 60 dB 点位数 `19 / 3`
   - **新增产出文件清单**：
     - 制图脚本：`src/visualization/plot_interpolation_maps.py`
-    - 300 DPI 专题图（`outputs/figures/`）：`fig1_noise_maps_3periods.png`、`fig2_spatiotemporal_diff.png`、`fig3_variogram_diagnostics.png`、`fig4_loocv_comparison.png`
-    - 精度与统计表（`outputs/tables/`）：`idw_loocv_metrics.csv`、`idw_loocv_residuals.csv`、`ok_variogram_empirical.csv`、`ok_variogram_params.csv`、`ok_loocv_metrics.csv`、`ok_loocv_residuals.csv`、`gb3096_compliance_stats.csv`
+    - 300 DPI 专题图（`outputs/figures/`）：`fig1_noise_maps_3periods.png`、`fig2_spatiotemporal_diff.png`、`fig3_variogram_diagnostics.png`、`fig4_loocv_comparison.png`（已含 IDW / OK / RK 全对比）
+    - 精度与统计表（`outputs/tables/`）：`idw_loocv_metrics.csv`、`idw_loocv_residuals.csv`、`ok_variogram_empirical.csv`、`ok_variogram_params.csv`、`ok_loocv_metrics.csv`、`ok_loocv_residuals.csv`、`rk_loocv_metrics.csv`、`rk_loocv_residuals.csv`、`gb3096_compliance_stats.csv`
     - 栅格产物（`outputs/rasters/`，均配 EPSG:32651 `.prj`）：`idw_{morning_best_p1_k0,noon_best_p1_5_k0,night_best_p1_k8}.asc`、`ok_{morning,noon,night}.asc`、`ok_var_{morning,noon,night}.asc`
-  - **空间自相关与多源频谱（模块 2 & 3）**：晚间 Global Moran's I `I = +0.2189`（$Z = +2.11, p = 0.081$），呈正空间自相关。模块3（2026-11-29）已完成：夜间高频能量占比55.9%–64.0%，8 kHz窄峰判为疑似设备频响、待核实；总声级衰减指数普遍低于自由场n=2（二号门0.33–0.40、三食堂午间0.81），60 m较30 m回升仅3/9条，其中仅早晨三食堂与午间篮球场可由原始帧复算，晚间为插补值；按1类区统计昼间30/32、夜间32/32超标，4a类敏感性昼0/32、夜19/32，晚时段19:00–20:00为近似夜间。产出位于`02_work/03_algorithms/03_spectrum/`，95项自检全部通过。
+- [x] **阶段二 & 三（模块 2 — 刘文昊）：校园矢量、环境协变量与空间关联分析**（PR #5 已合并并对齐目录）
+  - **C++17 空间分析工程**（`02_work/03_algorithms/02_spatial_analysis/`）+ 50 m 归一化 ExG 绿地率提取脚本（`extract_exg_green_ratio.py`）：
+    - 环境协变量表 `02_work/02_Input data/04_env_covariates.csv`（32 点）：`dist_road_m`（0.0–73.7 m，均值 11.4 m）、`bldg_density_50m`（0.000–0.484，均值 0.152）、`green_ratio_50m`（0.008–0.235，均值 0.105）。
+    - 全局 Moran's I（$d=250\text{ m}$，999 次置换检验）：早 $I=-0.0966$（$p=0.584$）、中 $I=+0.0468$（$p=0.443$）、**晚 $I=+0.2459$（$Z=+2.435, p=0.024$，显著正自相关）**；局部 $G_i^*$ 晚间热点集中于宿舍区北侧、食堂与二号门，冷点集中于东侧绿地与运动场。
+    - 相关性分析（Pearson, $n=32$）：与道路距离/建筑密度三时段均未达 0.05 显著水平，午间与道路距离呈微弱正相关（$r=0.316, p=0.078$），提示点源/面源主导。
+    - 产出 10 张 300 DPI 图（`outputs/figures/fig01–fig10.png`）、统计表（`outputs/tables/{env_covariates,moran_results,gi_results}.csv`）及单章报告初稿（`docs/report/实验报告_校园噪声空间关联分析.docx`、`docs/report/模块2_进度与结论.md`）。
+- [x] **阶段二 & 三（模块 3 — 朱万里）：多源 1/3 倍频程频谱指纹与距离衰减拟合**（PR #4 已合并）
+  - 夜间高频能量占比 `55.9%–64.0%`，8 kHz 窄峰判为疑似设备频响、待核实；总声级衰减指数普遍低于自由场 $n=2$（二号门 `0.33–0.40`、三食堂午间 `0.81`），60 m 较 30 m 回升仅 `3/9` 条；按 1 类区统计昼间 `30/32`、夜间 `32/32` 超标，4a 类敏感性昼 `0/32`、夜 `19/32`，晚时段 19:00–20:00 为近似夜间。产出位于 `02_work/03_algorithms/03_spectrum/`，95 项自检全部通过。
 - [ ] **阶段四：期末实验报告撰写（12 月 9 日前）**
 - [ ] **阶段五：期末汇报 PPT（≤ 10 页）与 8 分钟讲稿（12 月 10 日前）**
 
@@ -116,6 +124,6 @@
 
 1. [x] 将三份 CSV（`01_` / `02_` / `03_`）整理放入 `02_work/01_data preprocessing/04_data_clean/`（并在 `02_work/02_Input data/` 提供建模副本），完成 GitHub 多人协作仓库初始化。
 2. [x] 完成模块 1 纯 C++17 IDW、普通克里金（OK）与回归克里金（RK 预留工程）编译验证，以及 4 张 300 DPI 合规专题图与 GB 3096-2008 达标面积统计（`outputs/figures/`、`outputs/tables/`、`outputs/rasters/`）。
-3. [ ] 待任务卡 #2（刘文昊）提交 `02_work/02_Input data/04_env_covariates.csv` 后，直接运行 `rk_cpp/x64/Release/RegressionKriging.exe` 补充回归克里金精度对比。
+3. [x] 合并 PR #5（模块 2）、补算 50 m 归一化 ExG 绿地率并完成回归克里金（RK）LOOCV 全算法对比（`outputs/tables/rk_loocv_metrics.csv`、`outputs/figures/fig4_loocv_comparison.png`）。
 4. [ ] 撰写《GIS 算法基础》期末实验报告（Word + PDF，存入 `docs/report/`）。
 5. [ ] 制作 ≤10 页汇报 PPT 与 8 分钟答辩讲稿（存入 `docs/slides/`）。

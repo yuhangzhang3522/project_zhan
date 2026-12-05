@@ -91,7 +91,7 @@ int main(int argc, char** argv) {
             std::cout
                 << "\n[等待环境协变量文件] 未检测到: " << covPath.u8string() << "\n"
                 << "请等待任务卡 #2（刘文昊）提交 04_env_covariates.csv 并放入上述目录后一键运行。\n"
-                << "期望字段列: point_id, dist_road_m, building_density, green_ratio\n"
+                << "期望字段列: point_id, dist_road_m, bldg_density_50m(或 building_density), green_ratio_50m(或 green_ratio)\n"
                 << "当前工程已编译就绪，无需修改代码即可直接执行回归克里金与 LOOCV 对比。\n";
             return 0;
         }
@@ -102,13 +102,23 @@ int main(int argc, char** argv) {
             coords[std::stoi(r.at("point_id"))] = {std::stod(r.at("utm_e")), std::stod(r.at("utm_n"))};
         }
 
+        auto getCol = [](const std::map<std::string, std::string>& row,
+                         const std::string& primary,
+                         const std::string& fallback) -> double {
+            auto it = row.find(primary);
+            if (it != row.end() && !it->second.empty()) return std::stod(it->second);
+            it = row.find(fallback);
+            if (it != row.end() && !it->second.empty()) return std::stod(it->second);
+            return 0.0;
+        };
+
         struct Cov { double road, bld, grn; };
         std::map<int, Cov> covMap;
         for (const auto& r : readCsv(covPath)) {
             int id = std::stoi(r.at("point_id"));
-            covMap[id] = {std::stod(r.at("dist_road_m")),
-                          std::stod(r.at("building_density")),
-                          std::stod(r.at("green_ratio"))};
+            covMap[id] = {getCol(r, "dist_road_m", "dist_road"),
+                          getCol(r, "bldg_density_50m", "building_density"),
+                          getCol(r, "green_ratio_50m", "green_ratio")};
         }
 
         std::map<std::string, std::vector<RkSample>> data;
@@ -128,6 +138,11 @@ int main(int argc, char** argv) {
                << "method,period,n,OLS_R2,beta0,beta_road,beta_building,beta_green,MAE,RMSE,R2,ME,MaxErr\n"
                << std::fixed << std::setprecision(4);
 
+        std::ofstream resOut(tableDir / "rk_loocv_residuals.csv");
+        resOut << "\xEF\xBB\xBF"
+               << "method,period,point_id,observed,predicted,residual\n"
+               << std::fixed << std::setprecision(4);
+
         for (const std::string& period : {"morning", "noon", "night"}) {
             const auto& samples = data[period];
             if (samples.size() < 5) continue;
@@ -139,8 +154,13 @@ int main(int argc, char** argv) {
             metOut << "RK," << period << "," << m.count << "," << ols.r2 << ","
                    << ols.beta0 << "," << ols.betaRoad << "," << ols.betaBuilding << "," << ols.betaGreen << ","
                    << m.mae << "," << m.rmse << "," << m.r2 << "," << m.me << "," << m.maxErr << "\n";
+            for (size_t i = 0; i < samples.size(); ++i) {
+                resOut << "RK," << period << "," << samples[i].id << ","
+                       << samples[i].z << "," << preds[i] << "," << (preds[i] - samples[i].z) << "\n";
+            }
         }
-        std::cout << "已导出: " << (tableDir / "rk_loocv_metrics.csv").u8string() << "\n";
+        std::cout << "已导出: " << (tableDir / "rk_loocv_metrics.csv").u8string() << "\n"
+                  << "已导出: " << (tableDir / "rk_loocv_residuals.csv").u8string() << "\n";
         return 0;
     } catch (const std::exception& e) {
         std::cerr << "错误: " << e.what() << "\n";

@@ -416,11 +416,13 @@ def plot_fig3_variogram():
 
 
 def plot_fig4_loocv():
-    """图 4：IDW（多幂指数）与 OK（球状/指数）LOOCV RMSE/MAE 对比及最优模型实测 vs 预测散点图（月白×竹青×墨绿）"""
+    """图 4：IDW（多幂指数）、OK（球状/指数）与 RK（回归克里金）LOOCV RMSE/MAE 对比及最优模型实测 vs 预测散点图（月白×竹青×墨绿）"""
     idw_m = pd.read_csv(TABLES_DIR / "idw_loocv_metrics.csv")
     ok_m = pd.read_csv(TABLES_DIR / "ok_loocv_metrics.csv")
     idw_r = pd.read_csv(TABLES_DIR / "idw_loocv_residuals.csv")
     ok_r = pd.read_csv(TABLES_DIR / "ok_loocv_residuals.csv")
+    rk_path = TABLES_DIR / "rk_loocv_metrics.csv"
+    rk_m = pd.read_csv(rk_path) if rk_path.exists() else None
 
     idw_k0 = idw_m[idw_m["neighbors"] == 0].copy()
     models = [
@@ -432,6 +434,8 @@ def plot_fig4_loocv():
         ("OK 球状",   "ok",  "spherical"),
         ("OK 指数",   "ok",  "exponential"),
     ]
+    if rk_m is not None:
+        models.append(("RK 回归克里金", "rk", "RK"))
     periods = ["morning", "noon", "night"]
     period_cn = {"morning": "早间", "noon": "午间", "night": "晚间"}
     bar_colors = {"morning": THEME_BAMBOO, "noon": THEME_CLAY, "night": THEME_DARK}
@@ -454,8 +458,10 @@ def plot_fig4_loocv():
             for _, kind, param in models:
                 if kind == "idw":
                     v = idw_k0[(idw_k0["period"] == period) & (np.isclose(idw_k0["power"], param))][metric_name].values[0]
-                else:
+                elif kind == "ok":
                     v = ok_m[(ok_m["period"] == period) & (ok_m["model"] == param)][metric_name].values[0]
+                else:
+                    v = rk_m[rk_m["period"] == period][metric_name].values[0]
                 vals.append(v)
             bars = ax.bar(
                 x + (p_idx - 1) * width, vals, width=width,
@@ -514,10 +520,10 @@ def plot_fig4_loocv():
         for txt in leg.get_texts():
             txt.set_color(THEME_INK)
 
-    fig.suptitle("IDW 与普通克里金（OK）留一法交叉验证（LOOCV）精度对比与最优模型诊断", fontsize=14, fontweight="bold", color=THEME_INK, y=0.955)
+    fig.suptitle("IDW、普通克里金（OK）与回归克里金（RK）留一法交叉验证（LOOCV）精度对比与最优模型诊断", fontsize=14, fontweight="bold", color=THEME_INK, y=0.955)
     fig.text(
         0.5, 0.02,
-        "数据来源：C++17 IDWInterpolation & KrigingInterpolation 输出表（outputs/tables/）  |  样本量 n = 32（全时段无缺测）",
+        "数据来源：C++17 IDWInterpolation / KrigingInterpolation / RegressionKriging 输出表（outputs/tables/）  |  样本量 n = 32（全时段无缺测）",
         ha="center", fontsize=8.2, color=THEME_DARK, alpha=0.85,
     )
 
