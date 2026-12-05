@@ -81,8 +81,12 @@
     - 晚间（OK 球状）：区域能量等效声级 `56.23 dB(A)`，>55 dB 占 `69.60%`（`72.03 ha`），>60 dB 占 `1.77%`（`1.83 ha`）；实测超 55 / 60 dB 点位数 `19 / 3`
   - **新增产出文件清单**：
     - 制图脚本：`src/visualization/plot_interpolation_maps.py`
-    - 300 DPI 专题图（`outputs/figures/`）：`fig1_noise_maps_3periods.png`、`fig2_spatiotemporal_diff.png`、`fig3_variogram_diagnostics.png`、`fig4_loocv_comparison.png`（已含 IDW / OK / RK 全对比）
-    - 精度与统计表（`outputs/tables/`）：`idw_loocv_metrics.csv`、`idw_loocv_residuals.csv`、`ok_variogram_empirical.csv`、`ok_variogram_params.csv`、`ok_loocv_metrics.csv`、`ok_loocv_residuals.csv`、`rk_loocv_metrics.csv`、`rk_loocv_residuals.csv`、`gb3096_compliance_stats.csv`
+    - 300 DPI 专题图（`outputs/figures/`）：`fig1_noise_maps_3periods.png`、`fig2_spatiotemporal_diff.png`、`fig3_variogram_diagnostics.png`、`fig4_loocv_comparison.png`（已含 IDW / OK / RK 全对比）、`fig5_validation_robustness.png`（LOOCV / 80-20 / 50-50 多比例划分稳健性与 ±3/±5 dB 命中率）
+    - 精度与统计表（`outputs/tables/`）：`idw_loocv_metrics.csv`、`idw_loocv_residuals.csv`、`ok_variogram_empirical.csv`、`ok_variogram_params.csv`、`ok_loocv_metrics.csv`、`ok_loocv_residuals.csv`、`rk_loocv_metrics.csv`、`rk_loocv_residuals.csv`、`cv_holdout_summary.csv`、`gb3096_compliance_stats.csv`
+  - **多比例划分稳健性与命中率验证**（`validate_holdout_cv.py`，100 次随机留出 `seed=42`）：
+    - 早间（OK 球状）：80/20 留出 `RMSE = 4.20 ± 1.14`、±5 dB 命中率 `71.8%`；50/50 抽稀 `RMSE = 4.48 ± 0.54`、命中率 `69.4%`
+    - 午间（IDW $p=1.5$）：80/20 留出 `RMSE = 3.99 ± 0.97`、±5 dB 命中率 `76.7%`；50/50 抽稀 `RMSE = 4.33 ± 0.54`、命中率 `73.1%`
+    - 晚间（OK 球状）：80/20 留出 `RMSE = 3.07 ± 0.95`、±5 dB 命中率 **`91.3%`**（LOOCV ±3 dB 命中率 `75.0%`）；50/50 抽稀 `RMSE = 3.21 ± 0.58`、命中率 **`89.0%`**（采样点减半后三时段 RMSE 增幅仅 `0.04–0.16 dB(A)`，模型高度稳健）
     - 栅格产物（`outputs/rasters/`，均配 EPSG:32651 `.prj`）：`idw_{morning_best_p1_k0,noon_best_p1_5_k0,night_best_p1_k8}.asc`、`ok_{morning,noon,night}.asc`、`ok_var_{morning,noon,night}.asc`
 - [x] **阶段二 & 三（模块 2 — 刘文昊）：校园矢量、环境协变量与空间关联分析**（PR #5 已合并并对齐目录）
   - **C++17 空间分析工程**（`02_work/03_algorithms/02_spatial_analysis/`）+ 50 m 归一化 ExG 绿地率提取脚本（`extract_exg_green_ratio.py`）：
