@@ -96,8 +96,8 @@
     - 产出 10 张 300 DPI 图（`outputs/figures/fig01–fig10.png`）、统计表（`outputs/tables/{env_covariates,moran_results,gi_results}.csv`）及单章报告初稿（`docs/report/实验报告_校园噪声空间关联分析.docx`、`docs/report/模块2_进度与结论.md`）。
 - [x] **阶段二 & 三（模块 3 — 朱万里）：多源 1/3 倍频程频谱指纹与距离衰减拟合**（PR #4 已合并）
   - 夜间高频能量占比 `55.9%–64.0%`，8 kHz 窄峰判为疑似设备频响、待核实；总声级衰减指数普遍低于自由场 $n=2$（二号门 `0.33–0.40`、三食堂午间 `0.81`），60 m 较 30 m 回升仅 `3/9` 条；按 1 类区统计昼间 `30/32`、夜间 `32/32` 超标，4a 类敏感性昼 `0/32`、夜 `19/32`，晚时段 19:00–20:00 为近似夜间。产出位于 `02_work/03_algorithms/03_spectrum/`，95 项自检全部通过。
-- [ ] **阶段四：期末实验报告撰写（12 月 9 日前）**
-- [ ] **阶段五：期末汇报 PPT（≤ 10 页）与 8 分钟讲稿（12 月 10 日前）**
+- [x] **阶段四：期末实验报告撰写（12 月 9 日前）**（已完成：继承官方封面生成 14 页规范 Word + PDF，`docs/report/苏州科技大学_GIS算法基础期末实验报告_石湖校区校园噪声制图.{docx,pdf}`）
+- [x] **阶段五：期末汇报 PPT（≤ 10 页）与 8 分钟讲稿（12 月 10 日前）**（已完成：严格 10 页宽屏 PPT `docs/slides/石湖校区校园噪声制图_期末汇报.pptx` + `docs/slides/8分钟答辩讲稿.md`，已逐页渲染目视质检）
 
 ---
 
@@ -129,5 +129,5 @@
 1. [x] 将三份 CSV（`01_` / `02_` / `03_`）整理放入 `02_work/01_data preprocessing/04_data_clean/`（并在 `02_work/02_Input data/` 提供建模副本），完成 GitHub 多人协作仓库初始化。
 2. [x] 完成模块 1 纯 C++17 IDW、普通克里金（OK）与回归克里金（RK 预留工程）编译验证，以及 4 张 300 DPI 合规专题图与 GB 3096-2008 达标面积统计（`outputs/figures/`、`outputs/tables/`、`outputs/rasters/`）。
 3. [x] 合并 PR #5（模块 2）、补算 50 m 归一化 ExG 绿地率并完成回归克里金（RK）LOOCV 全算法对比（`outputs/tables/rk_loocv_metrics.csv`、`outputs/figures/fig4_loocv_comparison.png`）。
-4. [ ] 撰写《GIS 算法基础》期末实验报告（Word + PDF，存入 `docs/report/`）。
-5. [ ] 制作 ≤10 页汇报 PPT 与 8 分钟答辩讲稿（存入 `docs/slides/`）。
+4. [x] 撰写《GIS 算法基础》期末实验报告（Word + PDF，存入 `docs/report/`）。
+5. [x] 制作 ≤10 页汇报 PPT 与 8 分钟答辩讲稿（存入 `docs/slides/`）。
